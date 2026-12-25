@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
-
 import photo from "@/assets/christelle-bestes.png.asset.json";
 
 const NAME = "Christelle Bestes";
@@ -38,8 +36,13 @@ const record = [
     role: "Full Cycle Bookkeeper",
     org: "SignAI Accounting Solutions",
     versus: "closed & reconciled",
-    clients:
-      "Clients I worked on: STR8 SPORTS, Inc. (custom sports apparel, California) · Vacation Alchemist / Empower Your AI (multi entity) · Nova Construction (construction) · Queen Clean (cleaning and service) · Cadre.ai (AI and tech)",
+    clients: [
+      ["STR8 SPORTS, Inc.", "Custom sports apparel, California"],
+      ["Vacation Alchemist / Empower Your AI", "Multi entity"],
+      ["Nova Construction", "Construction"],
+      ["Queen Clean", "Cleaning and service"],
+      ["Cadre.ai", "AI and tech"],
+    ],
     points: [
       "Handled the complete bookkeeping cycle in QuickBooks Online for each client: bank feeds categorized every day, accounts reconciled every week, customer invoices sent, and vendor bills processed.",
       "Processed biweekly, semi monthly, and monthly payroll for several clients side by side, with US payroll in Gusto and Canadian payroll alongside it, and no missed deadlines.",
@@ -90,48 +93,47 @@ const nums = [
 ] as const;
 
 function Index() {
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const [cut, setCut] = useState(42);
-
-  const tilt = (e: MouseEvent<HTMLDivElement>) => {
-    const el = portraitRef.current;
-    if (!el || !window.matchMedia("(hover: hover)").matches) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `rotateY(${(x * 13).toFixed(2)}deg) rotateX(${(-y * 13).toFixed(2)}deg) translateZ(26px)`;
-  };
-  const untilt = () => {
-    if (portraitRef.current) {
-      portraitRef.current.style.transform = "rotateY(0deg) rotateX(0deg) translateZ(0px)";
-    }
-  };
-
   return (
     <div className="pf">
       <div className="topbar">
         <div className="topbar-in">
-          <div className="brand">
-            <div className="brand-mark">CB</div>
-            <div>
-              <div className="brand-name">{NAME}</div>
-              <div className="brand-sub">Full Cycle Bookkeeper</div>
-            </div>
-          </div>
-          <div className="top-contact">
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </div>
+          <a href="#top" className="brand">
+            <span className="brand-mark">CB</span>
+            <span className="brand-name">{NAME}</span>
+          </a>
+          <nav className="nav">
+            <a href="#record">Experience</a>
+            <a href="#services">Services</a>
+            <a href="#results">Results</a>
+            <a href="#process">Process</a>
+          </nav>
+          <a href="#contact" className="btn btn-primary btn-sm">
+            Let's talk
+          </a>
         </div>
       </div>
 
-      <header className="hero">
+      <header className="hero" id="top">
         <div className="wrap hero-grid">
-          <div>
-            <div className="eyebrow">Three Years · Five Industries</div>
+          <div className="arch">
+            <div className="arch-ring" />
+            <div className="arch-photo">
+              <img src={photo.url} alt={NAME} fetchPriority="high" />
+            </div>
+            <div className="badge">
+              <span className="badge-n">3</span>
+              <span className="badge-k">
+                years of
+                <br />
+                full cycle work
+              </span>
+            </div>
+          </div>
+
+          <div className="hero-copy">
+            <div className="eyebrow">Full Cycle Bookkeeper · Five Industries</div>
             <h1>
-              Books you never
-              <br />
-              have to <em>double check.</em>
+              Books you never have to <em>double check.</em>
             </h1>
             <p>
               Three years of full cycle bookkeeping across five industries, working in QuickBooks
@@ -144,57 +146,35 @@ function Index() {
                 <span className="arw">→</span>
               </a>
               <a href="#record" className="btn btn-ghost">
-                <span>View my experience</span>
+                View my experience
               </a>
             </div>
+            <ul className="ticks">
+              <li>Accounts reconciled</li>
+              <li>Month end on time</li>
+              <li>Balance sheet ties</li>
+            </ul>
           </div>
+        </div>
 
-          <div className="stage" onMouseMove={tilt} onMouseLeave={untilt}>
-            <div className="portrait" ref={portraitRef}>
-              <div className="backcard b2" />
-              <div className="backcard b1" />
-              <div className="plate">
-                <img src={photo.url} alt={NAME} fetchPriority="high" />
+        <div className="wrap">
+          <div className="stats">
+            {stats.map((s) => (
+              <div className="stat" key={s.k}>
+                <span className="n">{s.n}</span>
+                <span className="k">{s.k}</span>
               </div>
-            </div>
-            <div className="chip c1">
-              <span className="dot" />
-              <span className="lbl">Accounts</span>
-              <span className="val">Reconciled</span>
-            </div>
-            <div className="chip c2">
-              <span className="dot" />
-              <span className="lbl">Month end</span>
-              <span className="val">On time</span>
-            </div>
-            <div className="chip c3">
-              <span className="dot" />
-              <span className="lbl">Balance sheet</span>
-              <span className="val">Ties</span>
-            </div>
+            ))}
           </div>
         </div>
       </header>
 
-      <div className="wrap">
-        <div className="stats">
-          {stats.map((s) => (
-            <div className="stat" key={s.k}>
-              <span className="n">{s.n}</span>
-              <span className="k">{s.k}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <section>
+      <section className="statement">
         <div className="wrap">
           <div className="eyebrow">Who I can help</div>
-          <h2>
-            You need someone dependable,
-            <br />
-            and books that are finished every month.
-          </h2>
+          <p className="quote">
+            You need someone dependable, and books that are <em>finished every month.</em>
+          </p>
           <p className="lede">
             I manage the whole cycle on my own, keep US and Canadian payroll in line with the rules,
             bring four sales platforms together, and leave clear notes behind. The sections below
@@ -203,135 +183,123 @@ function Index() {
         </div>
       </section>
 
-      <section id="record" style={{ background: "var(--paper-2)" }}>
-        <div className="wrap">
-          <div className="eyebrow">Work experience</div>
-          <h2>My experience.</h2>
-          <p className="lede">
-            Three years, five clients, and one steady goal: each month finished properly and on
-            time. Open the entry to see the details.
-          </p>
-          <div className="ledger">
-            {record.map((r, i) => (
-              <details className="entry" key={r.org} open={i === 0}>
-                <summary>
-                  <span className="date">{r.date}</span>
-                  <span className="role">
-                    {r.role}
-                    <span className="org">{r.org}</span>
-                  </span>
-                  <span className="versus">{r.versus}</span>
-                </summary>
-                <div className="entry-body">
-                  {r.clients ? <div className="clients">{r.clients}</div> : null}
-                  <ul>
-                    {r.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
+      <section id="record">
+        <div className="wrap sec">
+          <div className="sec-side">
+            <span className="sec-no">01</span>
+            <div className="eyebrow">Work experience</div>
+            <h2>My experience.</h2>
+            <p className="lede">
+              Three years, five clients, and one steady goal: each month finished properly and on
+              time.
+            </p>
+          </div>
+          <div className="sec-main">
+            {record.map((r) => (
+              <article className="job" key={r.org}>
+                <div className="job-head">
+                  <div>
+                    <h3>{r.role}</h3>
+                    <div className="org">{r.org}</div>
+                  </div>
+                  <div className="job-meta">
+                    <span className="date">{r.date}</span>
+                    <span className="versus">{r.versus}</span>
+                  </div>
                 </div>
-              </details>
+                <div className="job-label">Clients I worked on</div>
+                <div className="clients">
+                  {r.clients.map(([name, kind]) => (
+                    <div className="client" key={name}>
+                      <span className="cn">{name}</span>
+                      <span className="ck">{kind}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="job-label">What I handled</div>
+                <ol className="points">
+                  {r.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ol>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="wrap">
-          <div className="eyebrow">Services</div>
-          <h2>
-            The work I do,
-            <br />
-            listed like a chart of accounts.
-          </h2>
-          <p className="lede">
-            A list of software says very little. Here is the actual work, laid out the way it shows
-            up in your books.
-          </p>
-          <div className="coa">
+      <section id="services" className="tint">
+        <div className="wrap sec">
+          <div className="sec-side">
+            <span className="sec-no">02</span>
+            <div className="eyebrow">Services</div>
+            <h2>The work I do, listed like a chart of accounts.</h2>
+            <p className="lede">
+              A list of software says very little. Here is the actual work, laid out the way it
+              shows up in your books.
+            </p>
+          </div>
+          <div className="sec-main cards">
             {accounts.map(([code, name, hint, bal]) => (
-              <div className="acc" key={code}>
-                <span className="code">{code}</span>
-                <span className="nm">
-                  {name}
-                  <span className="hint">{hint}</span>
-                </span>
-                <span className="bal">{bal}</span>
+              <div className="card" key={code}>
+                <div className="card-top">
+                  <span className="code">{code}</span>
+                  <span className="bal">{bal}</span>
+                </div>
+                <h3>{name}</h3>
+                <p>{hint}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: "var(--paper-2)" }}>
-        <div className="wrap">
-          <div className="eyebrow">Before and after</div>
-          <h2>
-            Client files stay private.
-            <br />
-            This is what the change looks like.
-          </h2>
-          <p className="lede">
-            I can't share a real client's books. What I can share is an example of the difference
-            between how books often look when they arrive and how they look when I return them.
-            Slide the handle to compare.
-          </p>
-          <div className="demo-wrap">
-            <div className="demo-frame" style={{ "--cut": `${cut}%` } as CSSProperties}>
-              <div className="demo-layer messy">
-                <div className="dl-head">
-                  <span>Before</span>
-                  <span>as received</span>
-                </div>
-                {beforeAfter.map(([k, before]) => (
-                  <div className="dl-row" key={k}>
-                    <span className="k">{k}</span>
-                    <span className="v">{before}</span>
-                  </div>
-                ))}
+      <section id="results">
+        <div className="wrap sec">
+          <div className="sec-side">
+            <span className="sec-no">03</span>
+            <div className="eyebrow">Before and after</div>
+            <h2>Client files stay private. This is what the change looks like.</h2>
+            <p className="lede">
+              I can't share a real client's books. What I can share is an example of the difference
+              between how books often look when they arrive and how they look when I return them.
+            </p>
+          </div>
+          <div className="sec-main">
+            <div className="compare">
+              <div className="cmp-row cmp-head">
+                <span>Example file</span>
+                <span>As received</span>
+                <span>As returned</span>
               </div>
-              <div className="demo-layer clean">
-                <div className="dl-head">
-                  <span>After</span>
-                  <span>as returned</span>
+              {beforeAfter.map(([k, before, after]) => (
+                <div className="cmp-row" key={k}>
+                  <span className="k">{k}</span>
+                  <span className="was">{before}</span>
+                  <span className="now">{after}</span>
                 </div>
-                {beforeAfter.map(([k, , after]) => (
-                  <div className="dl-row" key={k}>
-                    <span className="k">{k}</span>
-                    <span className="v">{after}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="slider-ui">
-              <span className="end">Before</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={cut}
-                onChange={(e) => setCut(Number(e.target.value))}
-                aria-label="Reveal clean books"
-              />
-              <span className="end">After</span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section>
+      <section id="process" className="tint">
         <div className="wrap">
-          <div className="eyebrow">How I work</div>
-          <h2>The same four steps, every month.</h2>
-          <p className="lede">
-            Each month end follows one routine. A steady process is more reliable than a last
-            minute rush.
-          </p>
-          <div className="close-flow">
+          <div className="center-head">
+            <span className="sec-no">04</span>
+            <div className="eyebrow">How I work</div>
+            <h2>The same four steps, every month.</h2>
+            <p className="lede">
+              Each month end follows one routine. A steady process is more reliable than a last
+              minute rush.
+            </p>
+          </div>
+          <div className="track">
             {steps.map(([title, body], i) => (
               <div className="step" key={title}>
-                <span className="idx">STEP 0{i + 1}</span>
-                <h4>{title}</h4>
+                <span className="idx">{i + 1}</span>
+                <h3>{title}</h3>
                 <p>{body}</p>
               </div>
             ))}
@@ -339,7 +307,7 @@ function Index() {
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
+      <section className="band">
         <div className="wrap">
           <div className="eyebrow">At a glance</div>
           <h2>Three numbers that sum it up.</h2>
@@ -354,41 +322,19 @@ function Index() {
         </div>
       </section>
 
-      <div className="wrap">
-        <section className="contact" id="contact">
-          <div className="contact-inner">
-            <div className="eyebrow">
-              <span>Available for full time work</span>
-            </div>
+      <section className="contact" id="contact">
+        <div className="wrap contact-grid">
+          <div>
+            <div className="eyebrow">Available for full time work</div>
             <h2>
               Hand me the books.
               <br />
-              Consider them handled.
+              <em>Consider them handled.</em>
             </h2>
             <p>
               I work remotely, adjust to your time zone, and can take over a month end from start
               to finish right away. I'm glad to explain anything on this page in more detail.
             </p>
-            <div className="contact-rows">
-              <div className="c-item">
-                <span className="lab">Email</span>
-                <span className="vv">
-                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                </span>
-              </div>
-              <div className="c-item">
-                <span className="lab">WhatsApp</span>
-                <span className="vv">
-                  <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
-                    {WHATSAPP_DISPLAY}
-                  </a>
-                </span>
-              </div>
-              <div className="c-item">
-                <span className="lab">Based in</span>
-                <span className="vv">Cagayan de Oro, Philippines</span>
-              </div>
-            </div>
             <div className="cta-row">
               <a href={`mailto:${EMAIL}`} className="btn btn-primary">
                 <span>Send me an email</span>
@@ -399,13 +345,26 @@ function Index() {
               </a>
             </div>
           </div>
-        </section>
-      </div>
-
-      <footer className="wrap">
-        <span>{NAME} · Full Cycle Bookkeeper</span>
-        <span>QuickBooks Online · Gusto · AppFolio · Shopify · Stripe</span>
-      </footer>
+          <div className="contact-list">
+            <a className="c-item" href={`mailto:${EMAIL}`}>
+              <span className="lab">Email</span>
+              <span className="vv">{EMAIL}</span>
+            </a>
+            <a className="c-item" href={WHATSAPP_LINK} target="_blank" rel="noreferrer">
+              <span className="lab">WhatsApp</span>
+              <span className="vv">{WHATSAPP_DISPLAY}</span>
+            </a>
+            <div className="c-item">
+              <span className="lab">Based in</span>
+              <span className="vv">Cagayan de Oro, Philippines</span>
+            </div>
+          </div>
+        </div>
+        <footer className="wrap">
+          <span>{NAME} · Full Cycle Bookkeeper</span>
+          <span>QuickBooks Online · Gusto · AppFolio · Shopify · Stripe</span>
+        </footer>
+      </section>
     </div>
   );
 }
