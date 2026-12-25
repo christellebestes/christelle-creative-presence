@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio page styling
+- The home page uses plain class names styled in `src/portfolio.css`, all nested under `.pf`, instead of Tailwind utilities. Why: the page is a faithful port of a reference site's stylesheet; keep changes to its look in that file.
