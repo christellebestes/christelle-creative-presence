@@ -36,15 +36,15 @@ const record = [
     role: "Full Cycle Bookkeeper",
     org: "SignAI Accounting Solutions",
     versus: "closed & reconciled",
-    clients: [
-      ["STR8 SPORTS, Inc.", "Custom sports apparel, California"],
-      ["Vacation Alchemist / Empower Your AI", "Multi entity"],
-      ["Nova Construction", "Construction"],
-      ["Queen Clean", "Cleaning and service"],
-      ["Cadre.ai", "AI and tech"],
+    industries: [
+      "Apparel and e-commerce",
+      "Construction",
+      "Cleaning and services",
+      "AI and technology",
+      "Multi entity groups",
     ],
     points: [
-      "Handled the complete bookkeeping cycle in QuickBooks Online for each client: bank feeds categorized every day, accounts reconciled every week, customer invoices sent, and vendor bills processed.",
+      "Handled the complete bookkeeping cycle in QuickBooks Online for the client accounts SignAI assigned to me: bank feeds categorized every day, accounts reconciled every week, customer invoices sent, and vendor bills processed.",
       "Processed biweekly, semi monthly, and monthly payroll for several clients side by side, with US payroll in Gusto and Canadian payroll alongside it, and no missed deadlines.",
       "Kept up with Canadian payroll requirements: submitted CRA remittances, prepared T4s, and issued Records of Employment whenever they were needed.",
       "Checked employee records, pay rates, and statutory deductions on a regular basis so the data stayed accurate in every account.",
@@ -190,7 +190,7 @@ function Index() {
             <div className="eyebrow">Work experience</div>
             <h2>My experience.</h2>
             <p className="lede">
-              Three years, five clients, and one steady goal: each month finished properly and on
+              Three years with SignAI, five client accounts, and one steady goal: each month finished properly and on
               time.
             </p>
           </div>
@@ -207,15 +207,18 @@ function Index() {
                     <span className="versus">{r.versus}</span>
                   </div>
                 </div>
-                <div className="job-label">Clients I worked on</div>
+                <div className="job-label">Industries I supported through SignAI</div>
                 <div className="clients">
-                  {r.clients.map(([name, kind]) => (
+                  {r.industries.map((name) => (
                     <div className="client" key={name}>
                       <span className="cn">{name}</span>
-                      <span className="ck">{kind}</span>
                     </div>
                   ))}
                 </div>
+                <p className="job-note">
+                  All client work was done as part of the SignAI team. Client names stay
+                  confidential.
+                </p>
                 <div className="job-label">What I handled</div>
                 <ol className="points">
                   {r.points.map((p) => (
