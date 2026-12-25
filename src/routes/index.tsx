@@ -9,7 +9,7 @@ const WHATSAPP_DISPLAY = "+63 951 267 3553";
 const WHATSAPP_LINK = "https://wa.me/639512673553";
 const TITLE = "Christelle Bestes · Full Cycle Bookkeeper";
 const DESCRIPTION =
-  "Six years across five industries. QuickBooks Online, Gusto, AppFolio, Shopify, Stripe and DecoNetwork. The month closed on time, every time.";
+  "Three years of full cycle bookkeeping across five industries. QuickBooks Online, Gusto, AppFolio, Shopify, Stripe and DecoNetwork, with every month closed on schedule.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,10 +26,10 @@ export const Route = createFileRoute("/")({
 });
 
 const stats = [
-  { n: "6+", k: "Years full cycle" },
-  { n: "5+", k: "Industries served" },
-  { n: "25", k: "Client accounts" },
-  { n: "25", k: "People led and trained" },
+  { n: "3+", k: "Years of full cycle work" },
+  { n: "5+", k: "Industries covered" },
+  { n: "5", k: "Client accounts handled" },
+  { n: "4", k: "Sales platforms reconciled" },
 ];
 
 const record = [
@@ -39,58 +39,32 @@ const record = [
     org: "SignAI Accounting Solutions",
     versus: "closed & reconciled",
     clients:
-      "Assigned clients: STR8 SPORTS, Inc. (custom sports apparel, California) · Vacation Alchemist / Empower Your AI (multi entity) · Nova Construction (construction) · Queen Clean (cleaning and service) · Cadre.ai (AI and tech)",
+      "Clients I worked on: STR8 SPORTS, Inc. (custom sports apparel, California) · Vacation Alchemist / Empower Your AI (multi entity) · Nova Construction (construction) · Queen Clean (cleaning and service) · Cadre.ai (AI and tech)",
     points: [
-      "Owned the full accounting cycle in QuickBooks Online for assigned clients: daily bank feed categorization, weekly reconciliations, AR invoicing, and AP bill processing.",
-      "Ran biweekly, semi monthly, and monthly payroll for multiple clients at once, covering US payroll in Gusto and Canadian payroll, hitting every deadline without errors.",
-      "Stayed current with Canadian payroll rules: filed CRA remittances, prepared T4s, and issued Records of Employment as needed.",
-      "Audited employee records, wage rates, and statutory deductions regularly to keep data clean across all accounts.",
-      "Reconciled e commerce orders and payments across DecoNetwork, Shopify, and Stripe using a gross up method: recording full gross revenue from Undeposited Funds and offsetting processing fees in a single negative line.",
-      "Matched orders across two independent numbering systems by cross referencing customer name, date, and invoice number when order IDs did not align.",
-      "Handled California sales tax compliance (CDTFA), keeping destination based calculations accurate and quarterly filing data ready.",
-      "Matched and categorized transactions, reconciled banks, and cleared all unresolved transactions across multiple entities.",
-      "Cleaned up the chart of accounts, removed duplicate entries, reviewed the balance sheet and P&L, and corrected posting errors flagged during the books review.",
-      "Prepared and reviewed monthly financial statements, reconciling balance sheet and profit and loss accounts so reporting stayed accurate.",
-    ],
-  },
-  {
-    date: "JUL 2022 → JUL 2023",
-    role: "Financial Executive Assistant & Automation Consultant",
-    org: "Global Sem Partners",
-    versus: "manual work removed",
-    clients: null,
-    points: [
-      "Processed full cycle payroll in Gusto, keeping disbursements accurate and within budget every pay period.",
-      "Reconciled financial records monthly: tracked expenses, receipts, and project budgets so reporting stayed clean.",
-      "Flagged budget variances and cost overruns to leadership before they became problems.",
-      "Built N8N and Make.com workflows that cut manual data entry time and sped up financial reporting.",
-    ],
-  },
-  {
-    date: "APR 2020 → JUL 2022",
-    role: "Team Leader & Accounts Manager",
-    org: "Outsource Access",
-    versus: "25 people, 25 accounts",
-    clients: null,
-    points: [
-      "Led a team of 25 VAs across 25 client accounts, communicating with clients weekly.",
-      "Trained and mentored 25 VAs through structured onboarding and clear handoffs.",
-      "Oversaw budgets and resource allocation, built SOPs for onboarding and financial reporting, and ensured HIPAA and NDA compliance throughout.",
+      "Handled the complete bookkeeping cycle in QuickBooks Online for each client: bank feeds categorized every day, accounts reconciled every week, customer invoices sent, and vendor bills processed.",
+      "Processed biweekly, semi monthly, and monthly payroll for several clients side by side, with US payroll in Gusto and Canadian payroll alongside it, and no missed deadlines.",
+      "Kept up with Canadian payroll requirements: submitted CRA remittances, prepared T4s, and issued Records of Employment whenever they were needed.",
+      "Checked employee records, pay rates, and statutory deductions on a regular basis so the data stayed accurate in every account.",
+      "Tied out online orders and payments from DecoNetwork, Shopify, and Stripe with a gross up approach: full gross revenue recorded from Undeposited Funds, with processing fees offset in one negative line.",
+      "Paired orders between two separate numbering systems by comparing customer name, date, and invoice number whenever the order IDs did not match.",
+      "Looked after California sales tax (CDTFA), keeping destination based calculations correct and the quarterly filing figures prepared in advance.",
+      "Matched and coded transactions, reconciled bank accounts, and cleared every open item across multiple entities.",
+      "Tidied the chart of accounts, removed duplicates, reviewed the balance sheet and P&L, and fixed posting errors found during the books review.",
+      "Prepared and reviewed the monthly financial statements, reconciling balance sheet and profit and loss accounts so the reports could be trusted.",
     ],
   },
 ];
 
 const accounts = [
-  ["1000", "Bank and Credit Card Reconciliation", "Every account tied out, every month, not once a year in a panic.", "balanced"],
-  ["1100", "Accounts Receivable", "Invoicing, collections, and an aging report you can actually read.", "current"],
-  ["2000", "Accounts Payable", "Bills entered, coded correctly, scheduled so nothing gets paid twice.", "scheduled"],
-  ["2100", "Sales Tax Payable", "California CDTFA, destination based. Quarterly filings ready before the quarter ends.", "filed"],
-  ["2200", "Payroll and Remittances", "US payroll in Gusto, Canadian remittances, T4s, Records of Employment. Multi client, no misses.", "remitted"],
-  ["3000", "Month End Close", "Reconciled, reviewed, reported. Then written down so it repeats.", "closed"],
-  ["4000", "Revenue Across Platforms", "Shopify, Stripe, DecoNetwork, Amazon. The gross up method, applied properly.", "matched"],
-  ["5000", "Inventory and Cost of Goods Sold", "Inventory reconciled against what actually shipped and what actually sold.", "tied"],
-  ["6000", "Process and Automation", "N8N and Make.com workflows, SOPs, onboarding checklists. Less typing, fewer errors.", "built"],
-  ["7000", "Executive Support", "Calendar, email, and day to day operations for founders who want the books and the inbox both handled.", "offered"],
+  ["1000", "Bank and Credit Card Reconciliation", "Each account matched to its statement every single month, never saved up for year end.", "balanced"],
+  ["1100", "Accounts Receivable", "Invoices out on time, payments followed up, and an aging report that makes sense at a glance.", "current"],
+  ["2000", "Accounts Payable", "Bills recorded, coded to the right place, and scheduled so no vendor is paid twice.", "scheduled"],
+  ["2100", "Sales Tax Payable", "California CDTFA, destination based. Filing figures prepared before the quarter closes.", "filed"],
+  ["2200", "Payroll and Remittances", "US payroll in Gusto, Canadian remittances, T4s, and Records of Employment for several clients at once.", "remitted"],
+  ["3000", "Month End Close", "Reconciled, reviewed, and reported, with the steps documented so they can be repeated.", "closed"],
+  ["4000", "Revenue Across Platforms", "Shopify, Stripe, DecoNetwork, and Amazon brought together with the gross up method.", "matched"],
+  ["5000", "Inventory and Cost of Goods Sold", "Inventory checked against what really shipped and what really sold.", "tied"],
+  ["6000", "Process and Documentation", "Written procedures and checklists, so there is less retyping and fewer mistakes.", "built"],
 ] as const;
 
 const beforeAfter = [
@@ -103,16 +77,16 @@ const beforeAfter = [
 ] as const;
 
 const steps = [
-  ["Categorize", "Bank feed cleared daily, not monthly. Nothing sits in suspense long enough to become a question."],
-  ["Reconcile", "Every bank and card account tied to the statement. Platform payouts matched to orders, fees offset properly."],
-  ["Review", "Balance sheet and P&L checked line by line. Duplicates removed, chart of accounts kept clean."],
-  ["Report", "Statements delivered, variances flagged early, tax data ready before the filing window opens."],
+  ["Categorize", "The bank feed is cleared every day, so nothing waits around long enough to turn into a puzzle."],
+  ["Reconcile", "Every bank and card account is matched to its statement. Platform payouts are tied to orders and fees are offset correctly."],
+  ["Review", "The balance sheet and P&L are read line by line. Duplicates go, and the chart of accounts stays tidy."],
+  ["Report", "Statements go out, anything unusual is raised early, and tax figures are ready before filing opens."],
 ] as const;
 
 const nums = [
-  ["5+", "Industries kept clean: apparel, construction, cleaning, AI tech, and multi entity."],
-  ["4", "Platforms reconciled into one clean revenue line: Shopify, Stripe, DecoNetwork, Amazon."],
-  ["2", "Certifications on file: QuickBooks Online Advanced Training and PVEA."],
+  ["5+", "Industries with clean books: apparel, construction, cleaning, AI tech, and multi entity."],
+  ["4", "Sales platforms brought into one revenue line: Shopify, Stripe, DecoNetwork, Amazon."],
+  ["2", "Countries of payroll kept compliant: the United States and Canada."],
 ] as const;
 
 function Index() {
@@ -153,24 +127,24 @@ function Index() {
       <header className="hero">
         <div className="wrap hero-grid">
           <div>
-            <div className="eyebrow">Six Years · Five Industries</div>
+            <div className="eyebrow">Three Years · Five Industries</div>
             <h1>
-              The bookkeeper
+              Books you never
               <br />
-              you stop <em>checking.</em>
+              have to <em>double check.</em>
             </h1>
             <p>
-              Six years across five industries. QuickBooks Online, Gusto, AppFolio, Shopify, Stripe
-              and DecoNetwork. I close the month on time, on my own, and I write down how I did it
-              so the next person can follow.
+              Three years of full cycle bookkeeping across five industries, working in QuickBooks
+              Online, Gusto, AppFolio, Shopify, Stripe and DecoNetwork. Every month is closed on
+              schedule, and the steps are documented so anyone can pick them up.
             </p>
             <div className="cta-row">
               <a href="#contact" className="btn btn-primary">
-                <span>Talk to me</span>
+                <span>Let's talk</span>
                 <span className="arw">→</span>
               </a>
               <a href="#record" className="btn btn-ghost">
-                <span>See the record</span>
+                <span>View my experience</span>
               </a>
             </div>
           </div>
@@ -185,13 +159,13 @@ function Index() {
             </div>
             <div className="chip c1">
               <span className="dot" />
-              <span className="lbl">Status</span>
+              <span className="lbl">Accounts</span>
               <span className="val">Reconciled</span>
             </div>
             <div className="chip c2">
               <span className="dot" />
-              <span className="lbl">Close</span>
-              <span className="val">Day 5</span>
+              <span className="lbl">Month end</span>
+              <span className="val">On time</span>
             </div>
             <div className="chip c3">
               <span className="dot" />
@@ -215,27 +189,27 @@ function Index() {
 
       <section>
         <div className="wrap">
-          <div className="eyebrow">Who this is for</div>
+          <div className="eyebrow">Who I can help</div>
           <h2>
-            You have a seat to fill,
+            You need someone dependable,
             <br />
-            and a close that has to land every month.
+            and books that are finished every month.
           </h2>
           <p className="lede">
-            I already run a full cycle alone, keep US and Canadian payroll compliant, reconcile four
-            platforms, and document the process on the way out. That is the pitch. The rest of this
-            page is the proof.
+            I manage the whole cycle on my own, keep US and Canadian payroll in line with the rules,
+            bring four sales platforms together, and leave clear notes behind. The sections below
+            show how.
           </p>
         </div>
       </section>
 
       <section id="record" style={{ background: "var(--paper-2)" }}>
         <div className="wrap">
-          <div className="eyebrow">Statement of experience</div>
-          <h2>The record.</h2>
+          <div className="eyebrow">Work experience</div>
+          <h2>My experience.</h2>
           <p className="lede">
-            Three roles, six years, one throughline: the month gets closed and it gets closed
-            correctly. Open any line to read the detail.
+            Three years, five clients, and one steady goal: each month finished properly and on
+            time. Open the entry to see the details.
           </p>
           <div className="ledger">
             {record.map((r, i) => (
@@ -264,14 +238,15 @@ function Index() {
 
       <section>
         <div className="wrap">
-          <div className="eyebrow">Chart of accounts</div>
+          <div className="eyebrow">Services</div>
           <h2>
-            What I actually do,
+            The work I do,
             <br />
-            coded the way it gets coded in the file.
+            listed like a chart of accounts.
           </h2>
           <p className="lede">
-            Anyone can list software. This is the work, arranged the way it lands in your books.
+            A list of software says very little. Here is the actual work, laid out the way it shows
+            up in your books.
           </p>
           <div className="coa">
             {accounts.map(([code, name, hint, bal]) => (
@@ -290,22 +265,23 @@ function Index() {
 
       <section style={{ background: "var(--paper-2)" }}>
         <div className="wrap">
-          <div className="eyebrow">The only proof that matters</div>
+          <div className="eyebrow">Before and after</div>
           <h2>
-            Client books are confidential.
+            Client files stay private.
             <br />
-            So here is the shape of the problem instead.
+            This is what the change looks like.
           </h2>
           <p className="lede">
-            I cannot show you a client file. What I can show you is the gap between the state a set
-            of books is usually in and the state it is in when I hand it back. Drag the handle.
+            I can't share a real client's books. What I can share is an example of the difference
+            between how books often look when they arrive and how they look when I return them.
+            Slide the handle to compare.
           </p>
           <div className="demo-wrap">
             <div className="demo-frame" style={{ "--cut": `${cut}%` } as CSSProperties}>
               <div className="demo-layer messy">
                 <div className="dl-head">
                   <span>Before</span>
-                  <span>as found</span>
+                  <span>as received</span>
                 </div>
                 {beforeAfter.map(([k, before]) => (
                   <div className="dl-row" key={k}>
@@ -317,7 +293,7 @@ function Index() {
               <div className="demo-layer clean">
                 <div className="dl-head">
                   <span>After</span>
-                  <span>as delivered</span>
+                  <span>as returned</span>
                 </div>
                 {beforeAfter.map(([k, , after]) => (
                   <div className="dl-row" key={k}>
@@ -328,7 +304,7 @@ function Index() {
               </div>
             </div>
             <div className="slider-ui">
-              <span className="end">Messy</span>
+              <span className="end">Before</span>
               <input
                 type="range"
                 min={0}
@@ -337,7 +313,7 @@ function Index() {
                 onChange={(e) => setCut(Number(e.target.value))}
                 aria-label="Reveal clean books"
               />
-              <span className="end">Clean</span>
+              <span className="end">After</span>
             </div>
           </div>
         </div>
@@ -345,11 +321,11 @@ function Index() {
 
       <section>
         <div className="wrap">
-          <div className="eyebrow">A month in my hands</div>
-          <h2>Not a mystery. A sequence.</h2>
+          <div className="eyebrow">How I work</div>
+          <h2>The same four steps, every month.</h2>
           <p className="lede">
-            Every close I run follows the same four moves. That is the point. Predictable beats
-            heroic.
+            Each month end follows one routine. A steady process is more reliable than a last
+            minute rush.
           </p>
           <div className="close-flow">
             {steps.map(([title, body], i) => (
@@ -365,8 +341,8 @@ function Index() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="eyebrow">The ledger, summarised</div>
-          <h2>Three lines I would put in front of anyone.</h2>
+          <div className="eyebrow">At a glance</div>
+          <h2>Three numbers that sum it up.</h2>
           <div className="nums">
             {nums.map(([big, cap]) => (
               <div className="num" key={cap}>
@@ -382,16 +358,16 @@ function Index() {
         <section className="contact" id="contact">
           <div className="contact-inner">
             <div className="eyebrow">
-              <span>Open to full time roles</span>
+              <span>Available for full time work</span>
             </div>
             <h2>
-              Give me the seat.
+              Hand me the books.
               <br />
-              You will stop checking it.
+              Consider them handled.
             </h2>
             <p>
-              Remote, flexible across time zones, and comfortable owning a close end to end from day
-              one. Happy to walk through any line on this page in detail.
+              I work remotely, adjust to your time zone, and can take over a month end from start
+              to finish right away. I'm glad to explain anything on this page in more detail.
             </p>
             <div className="contact-rows">
               <div className="c-item">
@@ -415,11 +391,11 @@ function Index() {
             </div>
             <div className="cta-row">
               <a href={`mailto:${EMAIL}`} className="btn btn-primary">
-                <span>Get in touch</span>
+                <span>Send me an email</span>
                 <span className="arw">→</span>
               </a>
-              <a href="#record" className="btn btn-ghost">
-                Read the record again
+              <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                Message on WhatsApp
               </a>
             </div>
           </div>
