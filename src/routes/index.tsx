@@ -34,7 +34,7 @@ const record = [
   {
     date: "JUL 2023 → AUG 2026",
     role: "Full Cycle Bookkeeper",
-    org: "SignAI Accounting Solutions",
+    org: "SignAI",
     versus: "closed & reconciled",
     industries: [
       "Apparel and e-commerce",
