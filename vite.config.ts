@@ -9,10 +9,24 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages build: `GITHUB_PAGES=true vite build` prerenders the site to static HTML
+// served from the repository sub-path. Without the flag the default build is unchanged.
+const isGitHubPages = process.env["GITHUB_PAGES"] === "true";
+const base = process.env["BASE_PATH"] ?? "/christellebestes-portfolio/";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(isGitHubPages && {
+      pages: [{ path: "/" }],
+      prerender: { enabled: true, autoStaticPathsDiscovery: false, crawlLinks: false },
+    }),
   },
+  ...(isGitHubPages && {
+    // Same output folder everywhere, so the workflow always uploads dist/client.
+    nitro: { output: { dir: "dist", publicDir: "dist/client", serverDir: "dist/server" } },
+    vite: { base },
+  }),
 });

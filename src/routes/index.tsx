@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import photo from "@/assets/christelle-bestes.png.asset.json";
+import photoUrl from "@/assets/christelle-bestes.png";
 
 const NAME = "Christelle Bestes";
 const EMAIL = "christellebestes@gmail.com";
@@ -118,7 +118,7 @@ function Index() {
           <div className="arch">
             <div className="arch-ring" />
             <div className="arch-photo">
-              <img src={photo.url} alt={NAME} fetchPriority="high" />
+              <img src={photoUrl} alt={NAME} fetchPriority="high" />
             </div>
             <div className="badge">
               <span className="badge-n">3</span>

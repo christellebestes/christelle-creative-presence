@@ -31,3 +31,7 @@ use the editor.
 
 ## Portfolio page styling
 - The home page uses plain class names styled in `src/portfolio.css`, all nested under `.pf`, instead of Tailwind utilities. Why: the page is a faithful port of a reference site's stylesheet; keep changes to its look in that file.
+
+## GitHub Pages deployment
+- `bun run build:pages` (GITHUB_PAGES=true) prerenders `/` to static HTML in `dist/client` under the `BASE_PATH` sub-path; `.github/workflows/deploy.yml` publishes it on push to `main`. Why: the site must run on GitHub Pages with no server.
+- Keep the page free of server functions and server routes, and import images as bundled files from `src/assets` (not `.asset.json` pointers or absolute `/` paths). Why: those only work on Lovable hosting and break under the sub-path.
