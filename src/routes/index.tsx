@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import photoUrl from "@/assets/christelle-bestes-portrait.jpg";
 
 const NAME = "Christelle Bestes";
@@ -91,6 +92,47 @@ const nums = [
   ["4", "Sales platforms brought into one revenue line: Shopify, Stripe, DecoNetwork, Amazon."],
   ["2", "Countries of payroll kept compliant: the United States and Canada."],
 ] as const;
+
+function BeforeAfter() {
+  const ref = useRef<HTMLDivElement>(null);
+  // "done" is what the server renders, so the table is complete without JavaScript.
+  const [phase, setPhase] = useState<"done" | "waiting" | "playing">("done");
+
+  useEffect(() => {
+    const table = ref.current;
+    if (!table) return;
+    setPhase("waiting");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setPhase("playing");
+        observer.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(table);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="compare" ref={ref} data-phase={phase}>
+      <div className="cmp-row cmp-head">
+        <span>Example file</span>
+        <span>As received</span>
+        <span>As returned</span>
+      </div>
+      {beforeAfter.map(([k, before, after], i) => (
+        <div className="cmp-row" key={k} style={{ "--row": i } as CSSProperties}>
+          <span className="k">{k}</span>
+          <span className="was">
+            <span>{before}</span>
+          </span>
+          <span className="now">{after}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function Index() {
   return (
@@ -269,20 +311,7 @@ function Index() {
             </p>
           </div>
           <div className="sec-main">
-            <div className="compare">
-              <div className="cmp-row cmp-head">
-                <span>Example file</span>
-                <span>As received</span>
-                <span>As returned</span>
-              </div>
-              {beforeAfter.map(([k, before, after]) => (
-                <div className="cmp-row" key={k}>
-                  <span className="k">{k}</span>
-                  <span className="was">{before}</span>
-                  <span className="now">{after}</span>
-                </div>
-              ))}
-            </div>
+            <BeforeAfter />
           </div>
         </div>
       </section>
