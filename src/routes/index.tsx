@@ -103,12 +103,14 @@ function BeforeAfter() {
     if (!table) return;
     setPhase("waiting");
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        setPhase("playing");
-        observer.disconnect();
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry) return;
+        // Rewind only once fully out of view, so the replay never jumps on screen.
+        if (!entry.isIntersecting) setPhase("waiting");
+        else if (entry.intersectionRatio >= 0.39) setPhase("playing");
       },
-      { threshold: 0.4 },
+      { threshold: [0, 0.4] },
     );
     observer.observe(table);
     return () => observer.disconnect();

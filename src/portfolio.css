@@ -118,7 +118,7 @@ h1 { font-size: clamp(40px, 5.6vw, 72px); line-height: 1.03; letter-spacing: -1.
 .was span { background: linear-gradient(var(--muted), var(--muted)) 0 52% / 100% 1px no-repeat; }
 .now { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--credit); }
 
-/* Each row is crossed out, then its returned value slides in, once the table is in view. */
+/* Each row is crossed out, then its returned value slides in, every time the table comes into view. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .compare[data-phase="waiting"], .compare[data-phase="playing"] {
     .cmp-row { --at: calc(var(--row, 0) * 0.32s + 0.25s); }
