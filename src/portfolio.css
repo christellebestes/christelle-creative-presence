@@ -48,11 +48,10 @@ em { font-style: italic; color: inherit; }
 .hero { background: var(--paper); color: var(--ink); padding: 72px 0 0; position: relative; }
 .hero-grid { display: grid; grid-template-columns: 380px 1fr; gap: 72px; align-items: center; position: relative; }
 .arch { position: relative; width: 100%; max-width: 380px; animation: 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) both riseIn; }
-.arch-ring { position: absolute; inset: 0; border: 1px solid var(--gold-soft); border-radius: 50%; transform: translate(16px, 16px); }
-.arch-photo { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--paper-2); }
-/* Zoomed so the circle holds the face and shoulders only. */
-.arch-photo img { position: absolute; width: 130.6%; max-width: none; height: auto; left: -21%; top: -9.2%; }
-.badge { position: absolute; left: -22px; bottom: 4px; background: #fff; color: var(--ink); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 18px; display: flex; align-items: center; gap: 12px; box-shadow: rgba(19, 21, 20, 0.08) 0 10px 28px; }
+.arch-ring { position: absolute; inset: 0; border: 1px solid var(--gold-soft); border-radius: 999px 999px 22px 22px; transform: translate(16px, 16px); }
+.arch-photo { position: relative; border-radius: 999px 999px 22px 22px; overflow: hidden; background: var(--paper-2); }
+.arch-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 8%; }
+.badge { position: absolute; left: -22px; bottom: 34px; background: #fff; color: var(--ink); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 18px; display: flex; align-items: center; gap: 12px; box-shadow: rgba(19, 21, 20, 0.08) 0 10px 28px; }
 .badge-n { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--gold); }
 .badge-k { font-size: 12px; font-weight: 600; line-height: 1.3; }
 .hero-copy { animation: 0.85s cubic-bezier(0.22, 0.8, 0.3, 1) 0.12s both riseIn; }
@@ -177,7 +176,7 @@ footer.wrap { margin-top: 84px; border-top: 1px solid var(--line-dark); padding-
   .hero { padding-top: 48px; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .arch { max-width: 280px; margin: 0 auto; }
-  .badge { left: -14px; bottom: -22px; }
+  .badge { left: -14px; }
   .stats { grid-template-columns: repeat(2, 1fr); margin-top: 52px; }
   .stat, .stat + .stat { padding: 24px 16px 24px 0; border-left: 0; }
   .stat:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--rule); }
